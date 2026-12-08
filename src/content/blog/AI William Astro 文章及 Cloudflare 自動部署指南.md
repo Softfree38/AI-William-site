@@ -1,3 +1,10 @@
+---
+title: "AI William Astro 文章及 Cloudflare 自動部署指南"
+description: "教你在 Astro content collection 新增文章、建立分類與標籤頁，並使用 GitHub 和 Cloudflare Workers 自動部署。"
+pubDate: 2026-12-09
+category: "網站部署"
+---
+
 # AI William Astro 文章及 Cloudflare 自動部署指南
 
 本網站已使用 Astro content collection 管理文章。文章放在 `src/content/blog/`，文章列表和文章詳情頁會自動讀取這個資料夾。Cloudflare Workers Builds 則負責監察 GitHub 的 `master` 分支；每次推送新 commit 後，Cloudflare 會執行建置及部署。
