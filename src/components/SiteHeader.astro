@@ -1,0 +1,23 @@
+---
+const currentPath = Astro.url.pathname;
+const navItems = [
+  { href: '/', label: '首頁' },
+  { href: '/about/', label: '關於我們' },
+  { href: '/services/', label: '服務' },
+  { href: '/blog/', label: '文章' },
+  { href: '/contact/', label: '聯絡我們' }
+];
+---
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="AI William 首頁">
+      <span class="brand-mark">AI</span><span>William</span>
+    </a>
+    <nav aria-label="主要導覽">
+      {navItems.map((item) => (
+        <a class:list={{ active: currentPath === item.href }} href={item.href}>{item.label}</a>
+      ))}
+    </nav>
+  </div>
+</header>

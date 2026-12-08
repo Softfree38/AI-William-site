@@ -1,0 +1,29 @@
+---
+import { getCollection, render } from 'astro:content';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<SiteLayout title={`${post.data.title}｜AI William`} description={post.data.description}>
+  <main class="page-shell article-page">
+    <section class="page-hero"><div class="eyebrow">{post.data.category} · {post.data.pubDate.toLocaleDateString('zh-HK')}</div><h1>{post.data.title}</h1><p>{post.data.description}</p></section>
+    <article class="article-content"><Content /></article>
+  </main>
+</SiteLayout>
+
+<style>
+  .article-content { max-width: 760px; padding: 54px 0 80px; color: #405472; font-size: 1.06rem; line-height: 1.95; }
+  .article-content :global(h2) { margin: 2.3em 0 .7em; color: #152a52; font-size: 1.8rem; line-height: 1.25; }
+  .article-content :global(h3) { margin: 2em 0 .6em; color: #152a52; font-size: 1.35rem; }
+  .article-content :global(a) { color: #2364aa; font-weight: 700; }
+  .article-content :global(code) { padding: 2px 6px; border-radius: 4px; background: #eef5fd; color: #2364aa; }
+  .article-content :global(blockquote) { margin: 28px 0; padding: 4px 22px; border-left: 4px solid #2364aa; color: #152a52; font-weight: 700; }
+  .article-content :global(li) { margin: 8px 0; }
+</style>

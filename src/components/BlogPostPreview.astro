@@ -1,0 +1,16 @@
+---
+interface Props {
+  post: {
+    id: string;
+    data: { title: string; description: string; pubDate: Date; category: string };
+  };
+}
+const { post } = Astro.props;
+---
+
+<article class="post-preview">
+  <div class="post-meta">{post.data.category} · {post.data.pubDate.toLocaleDateString('zh-HK')}</div>
+  <h2><a href={`/blog/${post.id}/`}>{post.data.title}</a></h2>
+  <p>{post.data.description}</p>
+  <a class="text-link" href={`/blog/${post.id}/`}>閱讀全文 →</a>
+</article>

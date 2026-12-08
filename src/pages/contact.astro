@@ -1,0 +1,98 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+
+<SiteLayout title="聯絡我們｜AI William" description="聯絡 AI William，查詢 AI 教學、工具應用及合作內容。">
+  <main class="page-shell">
+    <section class="page-hero"><div class="eyebrow">CONTACT AI WILLIAM</div><h1>有問題，或者想一起研究 AI？</h1><p>歡迎聯絡 AI William，查詢實用教學、AI 工具應用或內容合作。</p></section>
+    <section class="content-section">
+      <h2>聯絡表格</h2>
+      <p>填寫以下資料，我們收到後會盡快回覆。</p>
+      <form class="contact-form" action="https://api.web3forms.com/submit" method="POST" data-web3forms-form>
+        <input type="hidden" name="access_key" value={import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? ''} />
+        <input type="hidden" name="subject" value="AI William 網站聯絡表格新訊息" />
+        <input type="hidden" name="from_name" value="AI William 網站" />
+        <!-- Web3Forms 免費 honeypot：正常訪客不會填寫此欄位。 -->
+        <input class="botcheck" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" />
+
+        <label for="name">姓名</label>
+        <input id="name" name="name" type="text" autocomplete="name" required />
+
+        <label for="email">電郵</label>
+        <input id="email" name="email" type="email" autocomplete="email" required />
+
+        <label for="message">訊息</label>
+        <textarea id="message" name="message" rows="7" required></textarea>
+
+        <button type="submit">送出</button>
+        <p class="form-status" data-form-status aria-live="polite" hidden></p>
+      </form>
+    </section>
+    <section class="content-section"><h2>聯絡方式</h2><p>如果你有想了解的 AI 工具、應用方向，或有適合分享的內容，歡迎透過以下方式聯絡。</p><p class="contact-line"><span>電郵</span><a href="mailto:hello@aiwilliam.com">hello@aiwilliam.com</a></p><p class="note">電郵地址目前是網站示範地址；正式上線前，請換成你的實際收件地址。</p></section>
+    <section class="content-section"><h2>你可以查詢</h2><ul class="contact-list"><li>AI 工具及應用教學</li><li>免費開發工具及應用平台介紹</li><li>網站內容、文章及合作分享</li></ul></section>
+  </main>
+</SiteLayout>
+
+<script>
+  const form = document.querySelector('[data-web3forms-form]');
+  const status = document.querySelector('[data-form-status]');
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!(form instanceof HTMLFormElement) || !(status instanceof HTMLElement)) return;
+
+    const accessKey = form.querySelector<HTMLInputElement>('input[name="access_key"]')?.value.trim();
+    status.hidden = false;
+
+    if (!accessKey) {
+      status.className = 'form-status error';
+      status.textContent = '表格已建立；設定 Web3Forms access key 後即可送出。';
+      return;
+    }
+
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    if (button) button.disabled = true;
+    status.className = 'form-status';
+    status.textContent = '正在送出…';
+
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.message || '送出失敗');
+      form.reset();
+      status.className = 'form-status success';
+      status.textContent = '已收到，我們會盡快回覆';
+    } catch (error) {
+      status.className = 'form-status error';
+      status.textContent = error instanceof Error ? error.message : '送出失敗，請稍後再試。';
+    } finally {
+      if (button) button.disabled = false;
+    }
+  });
+</script>
+
+<style>
+  .contact-form { max-width: 720px; margin-top: 34px; display: grid; gap: 12px; }
+  .contact-form label { margin-top: 12px; color: #152a52; font-size: .92rem; font-weight: 800; }
+  .contact-form input:not([type="hidden"]):not([type="checkbox"]), .contact-form textarea { width: 100%; border: 1px solid #cdd9e9; border-radius: 8px; padding: 14px 15px; color: #152a52; background: #fff; font: inherit; }
+  .contact-form input:focus, .contact-form textarea:focus { outline: 3px solid #dbeafe; border-color: #2364aa; }
+  .contact-form textarea { resize: vertical; min-height: 150px; }
+  .contact-form button { justify-self: start; margin-top: 10px; border: 0; border-radius: 999px; padding: 13px 30px; color: #fff; background: #2364aa; font: inherit; font-weight: 800; cursor: pointer; }
+  .contact-form button:hover { background: #174b86; }
+  .contact-form button:disabled { opacity: .65; cursor: wait; }
+  .botcheck { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .form-status { margin: 8px 0 0 !important; padding: 13px 16px; border-radius: 8px; font-weight: 700; }
+  .form-status.success { color: #166534; background: #ecfdf3; }
+  .form-status.error { color: #9a3412; background: #fff7ed; }
+  .contact-line { display: flex; gap: 28px; align-items: baseline; margin-top: 30px !important; padding: 20px 0; border-top: 1px solid #e6edf7; border-bottom: 1px solid #e6edf7; }
+  .contact-line span { color: #71819b; font-size: .9rem; font-weight: 800; }
+  .contact-line a { color: #2364aa; font-size: 1.2rem; font-weight: 800; text-decoration: none; }
+  .note { color: #71819b !important; font-size: .9rem; }
+  .contact-list { max-width: 720px; margin: 0; padding: 0; list-style: none; }
+  .contact-list li { padding: 15px 0; border-bottom: 1px solid #e6edf7; color: #4e607d; }
+  @media (max-width: 680px) { .contact-line { align-items: flex-start; flex-direction: column; gap: 8px; } }
+</style>

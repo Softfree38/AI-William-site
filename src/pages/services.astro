@@ -1,0 +1,23 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const services = [
+  { id: 'tutorials', number: '01', title: '實用教學', subtitle: '專教授 AI 工具及應用', body: '由基礎概念到實際操作，將 AI 工具放回真實工作和生活情境中理解。先知道工具適合解決甚麼問題，再按自己的需要開始嘗試。', points: ['AI 工具入門及實際用法', '日常工作及創作應用', '由簡單流程開始建立信心'] },
+  { id: 'tools', number: '02', title: '實用軟件／免費應用平台', subtitle: '專訪免費開發工具（AI／新開發者）', body: '專訪免費開發工具、AI 應用及新開發者平台，讓你更快發現值得試用的選擇。部分工具或服務如有需要，可能需要付費。', points: ['免費工具及平台介紹', 'AI 與新開發者工具探索', '按功能、限制及需要作出選擇'] }
+];
+---
+
+<SiteLayout title="服務｜AI William" description="AI William 的實用 AI 教學、軟件及免費應用平台介紹。">
+  <main class="page-shell">
+    <section class="page-hero"><div class="eyebrow">WHAT WE DO</div><h1>實用 AI，從真正用得上開始。</h1><p>不追逐所有新工具，只整理值得理解、值得嘗試及能夠帶來實際幫助的內容。</p></section>
+    {services.map((service) => <section class="content-section service-section" id={service.id}><div class="service-number">{service.number}</div><h2>{service.title}</h2><h3>{service.subtitle}</h3><p>{service.body}</p><ul>{service.points.map((point) => <li>{point}</li>)}</ul></section>)}
+  </main>
+</SiteLayout>
+
+<style>
+  .service-number { margin-bottom: 13px; color: #2364aa; font-weight: 850; letter-spacing: .08em; }
+  .service-section h2 { margin-bottom: 9px; font-size: clamp(2rem, 4vw, 3rem); }
+  .service-section h3 { margin: 0; color: #152a52; font-size: 1.1rem; }
+  .service-section ul { max-width: 720px; margin: 28px 0 0; padding: 0; list-style: none; border-top: 1px solid #e6edf7; }
+  .service-section li { padding: 14px 0; border-bottom: 1px solid #e6edf7; color: #4e607d; line-height: 1.7; }
+</style>

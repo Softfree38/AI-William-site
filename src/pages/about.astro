@@ -1,0 +1,20 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+
+<SiteLayout title="關於我們｜AI William" description="了解 AI William 的理念：持續學習最新 AI 知識，分享實用工具及應用。">
+  <main class="page-shell">
+    <section class="page-hero"><div class="eyebrow">ABOUT AI WILLIAM</div><h1>將快速變化的 AI，變成可以掌握的能力。</h1><p>AI William 不斷學習最新 AI 知識，會分享出來讓大家一起在 AI 領域進步。</p></section>
+    <section class="content-section"><h2>我們相信</h2><p class="quote">屬於自己擁有 AI 助理。</p><p>AI William 不斷學習最新 AI 知識，會分享出來讓大家一起在 AI 領域進步。AI 工具每天都有新功能，但真正重要的是理解它能夠怎樣幫助我們。由一個實際需要開始，選擇適合的工具，再慢慢建立自己的方法，發展未來屬於自己擁有的 AI 助理。</p></section>
+    <section class="content-section"><h2>我們會做甚麼</h2><ul class="about-list"><li><strong>持續學習</strong><span>關注最新 AI 知識及發展，分辨值得投入時間的方向。</span></li><li><strong>整理實用內容</strong><span>將 AI 工具及應用用容易理解的方式分享。</span></li><li><strong>陪你一起進步</strong><span>由基礎開始，逐步發展屬於自己的 AI 工作流程。</span></li></ul></section>
+  </main>
+</SiteLayout>
+
+<style>
+  .quote { max-width: 720px !important; padding-left: 22px; border-left: 4px solid #2364aa; color: #152a52 !important; font-size: 1.45rem; font-weight: 800; line-height: 1.55 !important; }
+  .about-list { max-width: 720px; margin: 0; padding: 0; list-style: none; border-top: 1px solid #e6edf7; }
+  .about-list li { display: grid; grid-template-columns: 180px 1fr; gap: 20px; padding: 18px 0; border-bottom: 1px solid #e6edf7; line-height: 1.75; }
+  .about-list strong { color: #152a52; }
+  .about-list span { color: #4e607d; }
+  @media (max-width: 620px) { .about-list li { display: block; } .about-list strong { display: block; margin-bottom: 5px; } }
+</style>
