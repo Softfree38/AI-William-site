@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import SiteLayout from '../layouts/SiteLayout.astro';
+import BlogPostPreview from '../components/BlogPostPreview.astro';
 
 const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 const featuredPosts = posts.slice(0, 3);
@@ -30,7 +31,7 @@ const featuredPosts = posts.slice(0, 3);
 
     <section class="home-section home-section-posts" id="articles">
       <div class="section-heading"><div><div class="eyebrow">LATEST ARTICLES</div><h2>最新文章</h2></div><a class="pill-link" href="/blog/">觀看全部文章 →</a></div>
-      <div class="home-posts">{featuredPosts.map((post, index) => <a class="home-post" href={`/blog/${post.id}/`}><span class="post-index">0{index + 1}</span><span><time>{post.data.pubDate.toLocaleDateString('zh-HK')}</time><strong>{post.data.title}</strong><small>{post.data.description}</small></span><span class="post-arrow">↗</span></a>)}</div>
+      <div class="home-post-grid">{featuredPosts.map((post) => <BlogPostPreview post={post} />)}</div>
     </section>
 
     <section class="home-section about-strip" id="about">
@@ -76,9 +77,10 @@ const featuredPosts = posts.slice(0, 3);
   .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 22px; }
   .home-section h2 { max-width: 780px; margin: 15px 0 0; color: var(--ink); font-size: clamp(2.6rem, 6vw, 5.3rem); line-height: .99; letter-spacing: -.085em; }
   .pill-link { display: inline-block; padding: 12px 17px; border-radius: 999px; color: #06382d; background: var(--green); font-weight: 850; text-decoration: none; white-space: nowrap; }
-  .home-post { display: grid; grid-template-columns: 65px 1fr 30px; gap: 20px; align-items: start; padding: 23px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
-  .post-index { color: var(--green-dark); font-weight: 900; }.home-post time, .home-post strong, .home-post small { display: block; }.home-post time { color: var(--muted); font-size: .8rem; font-weight: 800; }.home-post strong { max-width: 800px; margin: 7px 0; color: var(--ink); font-size: 1.55rem; line-height: 1.18; letter-spacing: -.045em; }.home-post small { max-width: 750px; color: var(--muted); line-height: 1.65; }.post-arrow { color: var(--green-dark); font-size: 1.4rem; }.home-post:hover strong { color: var(--green-dark); }
+  .home-post-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
   .about-strip { display: grid; grid-template-columns: 1fr 1.55fr; gap: 28px 60px; }.about-strip .eyebrow { grid-column: 1 / -1; }.about-strip h2 { margin: 0; }.about-strip p { max-width: 620px; margin: 0; color: var(--muted); font-size: 1.1rem; line-height: 1.85; }.about-strip .pill-link { align-self: start; justify-self: start; }
   .service-strip > h2 { max-width: 760px; margin-bottom: 38px; }.service-rows { border-top: 2px solid var(--ink); }.service-rows a { display: grid; grid-template-columns: 65px 1.1fr 1fr 25px; gap: 20px; align-items: center; padding: 23px 0; border-bottom: 1px solid var(--line); text-decoration: none; }.service-rows span { color: var(--green-dark); font-weight: 900; }.service-rows strong { font-size: 1.25rem; }.service-rows small { color: var(--muted); }.service-rows b { color: var(--green-dark); font-size: 1.35rem; }.service-rows a:hover strong { color: var(--green-dark); }
-  @media (max-width: 760px) { .home-shell { width: min(100% - 36px, 1120px); }.hero-block { padding: 68px 0 42px; }.hero-block h1 { font-size: 5.1rem; }.feature-grid { grid-template-columns: 1fr; padding-bottom: 62px; }.feature-card { min-height: 390px; }.feature-card-light img { height: 220px; }.section-heading { align-items: flex-start; flex-direction: column; }.about-strip { display: block; }.about-strip h2 { margin: 15px 0 20px; }.about-strip p { margin-bottom: 24px; }.service-rows a { grid-template-columns: 42px 1fr 20px; gap: 10px; }.service-rows small { grid-column: 2 / 3; }.service-rows b { grid-column: 3; grid-row: 1 / span 2; }.home-post { grid-template-columns: 38px 1fr 20px; gap: 10px; }.home-post strong { font-size: 1.25rem; } }
+  @media (max-width: 900px) { .home-post-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 760px) { .home-shell { width: min(100% - 36px, 1120px); }.hero-block { padding: 68px 0 42px; }.hero-block h1 { font-size: 5.1rem; }.feature-grid { grid-template-columns: 1fr; padding-bottom: 62px; }.feature-card { min-height: 390px; }.feature-card-light img { height: 220px; }.section-heading { align-items: flex-start; flex-direction: column; }.about-strip { display: block; }.about-strip h2 { margin: 15px 0 20px; }.about-strip p { margin-bottom: 24px; }.service-rows a { grid-template-columns: 42px 1fr 20px; gap: 10px; }.service-rows small { grid-column: 2 / 3; }.service-rows b { grid-column: 3; grid-row: 1 / span 2; } }
+  @media (max-width: 600px) { .home-post-grid { grid-template-columns: 1fr; } }
 </style>
