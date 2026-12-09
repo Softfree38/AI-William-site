@@ -4,16 +4,16 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import BlogPostPreview from '../../components/BlogPostPreview.astro';
 
 const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
-const categories = ['全部', ...Array.from(new Set(posts.map((post) => post.data.category)))];
+const categories = Array.from(new Set(posts.map((post) => post.data.category))).sort();
+const tags = Array.from(new Set(posts.flatMap((post) => post.data.tags))).sort();
 ---
 
 <SiteLayout title="AI 技術教學｜AI William" description="AI William 的實用 AI 技術教學、AI 工具及應用文章。">
   <main class="page-shell article-index">
     <section class="page-hero"><div class="eyebrow">AI WILLIAM / ARTICLES</div><h1>AI 技術教學</h1><p>由實際使用開始，整理 AI 工具、網站建立及自動化應用，讓你找到可以跟著做的方法。</p></section>
     <section class="post-list" aria-label="文章列表">
-      <nav class="category-pills" aria-label="文章分類">
-        {categories.map((category, index) => <a class:list={{ active: index === 0 }} href={index === 0 ? '/blog/' : `/blog/?category=${encodeURIComponent(category)}`}>{index === 0 ? '▦  全部' : `▤  ${category}`}</a>)}
-      </nav>
+      <nav class="category-pills" aria-label="文章分類"><a class="active" href="/blog/">▦ 全部</a>{categories.map((category) => <a href={`/blog/category/${encodeURIComponent(category)}/`}>▤ {category}</a>)}</nav>
+      <div class="tag-filter"><strong>按 Tag 篩選</strong><div>{tags.map((tag) => <a href={`/blog/tag/${encodeURIComponent(tag)}/`}>#{tag}</a>)}</div></div>
       <div class="list-heading"><h2>實用文章</h2><span>{posts.length} 篇文章</span></div>
       {posts.length ? <div class="post-grid">{posts.map((post) => <BlogPostPreview post={post} />)}</div> : <p>文章即將推出。</p>}
     </section>
@@ -24,14 +24,18 @@ const categories = ['全部', ...Array.from(new Set(posts.map((post) => post.dat
   .article-index .page-hero { border-bottom: 0; padding-bottom: 45px; }
   .article-index .page-hero h1 { font-size: clamp(3.6rem, 8vw, 7rem); }
   .post-list { padding: 0 0 40px; }
-  .category-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 54px; }
-  .category-pills a { padding: 10px 16px; border-radius: 999px; color: #5c6562; background: #f3f5f4; font-size: .9rem; font-weight: 850; text-decoration: none; }
-  .category-pills a:hover { color: #07372b; background: var(--mint); }
+  .category-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+  .category-pills a, .tag-filter a { padding: 10px 16px; border-radius: 999px; color: #5c6562; background: #f3f5f4; font-size: .9rem; font-weight: 850; text-decoration: none; }
+  .category-pills a:hover, .tag-filter a:hover { color: #07372b; background: var(--mint); }
   .category-pills a.active { color: #fff; background: #102d25; }
+  .tag-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 54px; color: var(--muted); font-size: .88rem; }
+  .tag-filter strong { color: var(--ink); }
+  .tag-filter > div { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag-filter a { padding: 7px 12px; font-size: .82rem; }
   .list-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding-bottom: 16px; border-bottom: 2px solid var(--ink); }
   .list-heading h2 { margin: 0; color: var(--ink); font-size: 1.55rem; letter-spacing: -.05em; }
   .list-heading span { color: var(--muted); font-size: .9rem; }
   .post-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; padding: 24px 0 30px; }
   @media (max-width: 900px) { .post-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 600px) { .article-index .page-hero { padding-top: 62px; }.article-index .page-hero h1 { font-size: 4.15rem; }.category-pills { margin-bottom: 38px; }.list-heading { align-items: flex-start; flex-direction: column; gap: 6px; }.post-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { .article-index .page-hero { padding-top: 62px; }.article-index .page-hero h1 { font-size: 4.15rem; }.tag-filter { align-items: flex-start; flex-direction: column; margin-bottom: 38px; }.list-heading { align-items: flex-start; flex-direction: column; gap: 6px; }.post-grid { grid-template-columns: 1fr; } }
 </style>

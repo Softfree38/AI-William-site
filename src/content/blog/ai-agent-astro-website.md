@@ -3,6 +3,11 @@ title: "用 AI Agent 由零建立 Astro 網站：完整教學"
 description: "了解如何由 AI Agent 協助建立 Astro 公司網站，以及 Cloudflare Workers、GitHub 自動部署和聯絡表格設定時需要注意的事項。"
 pubDate: 2026-12-08
 category: "網站建立"
+tags:
+  - AI Agent
+  - Astro
+  - Cloudflare
+  - GitHub
 ---
 
 ## 這份教學會帶你做甚麼

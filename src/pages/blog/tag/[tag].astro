@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import BlogPostPreview from '../../../components/BlogPostPreview.astro';
+
+const posts = await getCollection('blog');
+
+export async function getStaticPaths() {
+  const allPosts = await getCollection('blog');
+  const tags = Array.from(new Set(allPosts.flatMap((post) => post.data.tags))).sort();
+  return tags.map((tag) => ({
+    params: { tag },
+    props: { tag, posts: allPosts.filter((post) => post.data.tags.includes(tag)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()) }
+  }));
+}
+
+const { tag, posts: tagPosts } = Astro.props;
+---
+
+<SiteLayout title={`#${tag}｜文章 Tag｜AI William`} description={`AI William「${tag}」Tag 的文章，集中閱讀相關 AI 教學、工具及應用。`}>
+  <main class="page-shell taxonomy-page">
+    <section class="page-hero"><div class="eyebrow">AI WILLIAM / TAG</div><h1>#{tag}</h1><p>這個 Tag 共有 {tagPosts.length} 篇文章，方便你集中閱讀相關內容。</p></section>
+    <section class="taxonomy-content">
+      <a class="back-link" href="/blog/">← 返回全部文章</a>
+      <div class="post-grid">{tagPosts.map((post) => <BlogPostPreview post={post} />)}</div>
+    </section>
+  </main>
+</SiteLayout>
+
+<style>
+  .taxonomy-page .page-hero h1 { font-size: clamp(3.4rem, 8vw, 6.5rem); }
+  .taxonomy-content { padding: 42px 0 20px; }
+  .back-link { color: var(--green-dark); font-weight: 850; text-decoration: none; }
+  .back-link:hover { text-decoration: underline; }
+  .post-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; padding: 30px 0; }
+  @media (max-width: 900px) { .post-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .post-grid { grid-template-columns: 1fr; } }
+</style>

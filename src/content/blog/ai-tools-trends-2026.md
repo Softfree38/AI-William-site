@@ -3,6 +3,11 @@ title: "2026 年 AI 工具發展趨勢"
 description: "整理 2025 年全球 AI 市場規模，以及 ChatGPT、n8n 和 Manus 三類值得留意的 AI 工具。"
 pubDate: 2026-12-08
 category: "AI 工具"
+tags:
+  - ChatGPT
+  - n8n
+  - Manus
+  - AI 市場
 ---
 
 人工智能工具近年快速發展，企業和個人都開始將 AI 用於研究、內容製作、程式開發及日常工作。對使用者來說，重點不只是知道有哪些新工具，也要了解它們適合解決甚麼問題。

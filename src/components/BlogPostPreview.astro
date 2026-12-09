@@ -2,20 +2,25 @@
 interface Props {
   post: {
     id: string;
-    data: { title: string; description: string; pubDate: Date; category: string };
+    data: { title: string; description: string; pubDate: Date; category: string; tags?: string[] };
   };
+  priority?: boolean;
 }
-const { post } = Astro.props;
+const { post, priority = false } = Astro.props;
 ---
 
 <article class="post-preview">
   <a class="post-image-link" href={`/blog/${post.id}/`} aria-label={`閱讀：${post.data.title}`}>
-    <img src="/images/ai-william-brand.png" alt="AI William 文章封面" loading="lazy" />
+    <picture>
+      <source srcset="/images/ai-william-brand.webp" type="image/webp" />
+      <img src="/images/ai-william-brand.png" alt="AI William 文章封面" width="1088" height="608" loading={priority ? 'eager' : 'lazy'} decoding="async" fetchpriority={priority ? 'high' : 'auto'} />
+    </picture>
   </a>
   <div class="post-body">
-    <div class="post-meta"><time datetime={post.data.pubDate.toISOString()}>▣ {post.data.pubDate.toLocaleDateString('zh-HK')}</time></div>
+    <div class="post-meta"><a href={`/blog/category/${encodeURIComponent(post.data.category)}/`}>{post.data.category}</a><span aria-hidden="true">·</span><time datetime={post.data.pubDate.toISOString()}>{post.data.pubDate.toLocaleDateString('zh-HK')}</time></div>
     <h2><a href={`/blog/${post.id}/`}>{post.data.title}</a></h2>
     <p>{post.data.description}</p>
+    {post.data.tags && post.data.tags.length > 0 && <div class="post-tags">{post.data.tags.slice(0, 3).map((tag) => <a href={`/blog/tag/${encodeURIComponent(tag)}/`}>#{tag}</a>)}</div>}
   </div>
 </article>
 
@@ -23,12 +28,16 @@ const { post } = Astro.props;
   .post-preview { overflow: hidden; border: 1px solid #e8eceb; border-radius: 20px; background: #f4f6f5; transition: transform .2s ease, box-shadow .2s ease; }
   .post-preview:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(30, 70, 60, .12); }
   .post-image-link { display: block; aspect-ratio: 1.65; overflow: hidden; background: var(--mint); }
+  .post-image-link picture { display: block; width: 100%; height: 100%; }
   .post-image-link img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
   .post-preview:hover .post-image-link img { transform: scale(1.035); }
   .post-body { min-height: 230px; padding: 18px 19px 22px; }
-  .post-meta { color: #747a78; font-size: .78rem; font-weight: 700; }
+  .post-meta { display: flex; gap: 7px; color: #747a78; font-size: .78rem; font-weight: 700; }
+  .post-meta a, .post-tags a { color: var(--green-dark); text-decoration: none; }
+  .post-meta a:hover, .post-tags a:hover { text-decoration: underline; }
   .post-preview h2 { margin: 14px 0 9px; font-size: 1.12rem; line-height: 1.42; letter-spacing: -.035em; }
   .post-preview h2 a { color: var(--ink); text-decoration: none; }
   .post-preview h2 a:hover { color: var(--green-dark); }
   .post-preview p { display: -webkit-box; overflow: hidden; margin: 0; color: #707775; font-size: .92rem; line-height: 1.7; -webkit-box-orient: vertical; -webkit-line-clamp: 4; }
+  .post-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; font-size: .78rem; font-weight: 800; }
 </style>

@@ -3,6 +3,11 @@ title: "AI William Astro 文章及 Cloudflare 自動部署指南"
 description: "教你在 Astro content collection 新增文章、建立分類與標籤頁，並使用 GitHub 和 Cloudflare Workers 自動部署。"
 pubDate: 2026-12-09
 category: "網站部署"
+tags:
+  - Astro
+  - Cloudflare
+  - GitHub
+  - 網站建立
 ---
 
 # AI William Astro 文章及 Cloudflare 自動部署指南
@@ -25,6 +30,9 @@ title: "文章標題"
 description: "文章摘要，會顯示在文章列表及搜尋描述。"
 pubDate: 2026-12-10
 category: "AI 工具"
+tags:
+  - AI 工具
+  - 教學
 ---
 
 ## 第一個段落標題
@@ -72,16 +80,19 @@ git push origin master
 
 ## 二、文章必須使用的欄位
 
-目前網站的文章 schema 要求每篇文章都有以下四個欄位：
+目前網站的文章 schema 要求每篇文章都有以下欄位：
 
 ```yaml
 title: "文章標題"
 description: "文章摘要"
 pubDate: 2026-12-10
 category: "分類名稱"
+tags:
+  - 標籤一
+  - 標籤二
 ```
 
-`pubDate` 使用 `YYYY-MM-DD` 格式。`title`、`description` 和 `category` 使用文字。欄位名稱要完全正確，不能寫成 `date` 或 `description_text`，否則 Astro 建置會失敗。
+`pubDate` 使用 `YYYY-MM-DD` 格式。`title`、`description` 和 `category` 使用文字。`tags` 是可選的文字陣列，用來建立交叉篩選頁。欄位名稱要完全正確，不能寫成 `date` 或 `description_text`，否則 Astro 建置會失敗。
 
 文章正文使用標準 GitHub Flavored Markdown。可以使用標題、段落、列表、粗體、程式碼區塊和連結。文章檔案不要放入 `src/pages/`；本網站的文章 collection 會由 `src/pages/blog/[...slug].astro` 自動產生文章頁。
 
@@ -149,7 +160,7 @@ Pull request 可以使用 Preview command 產生預覽版本。確認內容後�
 日後只需要重複以下流程：
 
 1. 在 `src/content/blog/` 新增或修改 `.md` 檔案。
-2. 確認 frontmatter 有 `title`、`description`、`pubDate` 和 `category`。
+2. 確認 frontmatter 有 `title`、`description`、`pubDate`、`category` 和（如需要）`tags`。
 3. 在 GitHub Preview 或本機 `npm run build` 檢查內容。
 4. Commit 到 `master`。
 5. 等待 Cloudflare Workers Builds 完成。
