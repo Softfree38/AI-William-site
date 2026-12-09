@@ -9,8 +9,26 @@ const { post } = Astro.props;
 ---
 
 <article class="post-preview">
-  <div class="post-meta"><span>{post.data.category}</span><time datetime={post.data.pubDate.toISOString()}>{post.data.pubDate.toLocaleDateString('zh-HK')}</time></div>
-  <h2><a href={`/blog/${post.id}/`}>{post.data.title}</a></h2>
-  <p>{post.data.description}</p>
-  <a class="text-link" href={`/blog/${post.id}/`}>閱讀全文 →</a>
+  <a class="post-image-link" href={`/blog/${post.id}/`} aria-label={`閱讀：${post.data.title}`}>
+    <img src="/images/ai-william-brand.png" alt="AI William 文章封面" loading="lazy" />
+  </a>
+  <div class="post-body">
+    <div class="post-meta"><time datetime={post.data.pubDate.toISOString()}>▣ {post.data.pubDate.toLocaleDateString('zh-HK')}</time></div>
+    <h2><a href={`/blog/${post.id}/`}>{post.data.title}</a></h2>
+    <p>{post.data.description}</p>
+  </div>
 </article>
+
+<style>
+  .post-preview { overflow: hidden; border: 1px solid #e8eceb; border-radius: 20px; background: #f4f6f5; transition: transform .2s ease, box-shadow .2s ease; }
+  .post-preview:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(30, 70, 60, .12); }
+  .post-image-link { display: block; aspect-ratio: 1.65; overflow: hidden; background: var(--mint); }
+  .post-image-link img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
+  .post-preview:hover .post-image-link img { transform: scale(1.035); }
+  .post-body { min-height: 230px; padding: 18px 19px 22px; }
+  .post-meta { color: #747a78; font-size: .78rem; font-weight: 700; }
+  .post-preview h2 { margin: 14px 0 9px; font-size: 1.12rem; line-height: 1.42; letter-spacing: -.035em; }
+  .post-preview h2 a { color: var(--ink); text-decoration: none; }
+  .post-preview h2 a:hover { color: var(--green-dark); }
+  .post-preview p { display: -webkit-box; overflow: hidden; margin: 0; color: #707775; font-size: .92rem; line-height: 1.7; -webkit-box-orient: vertical; -webkit-line-clamp: 4; }
+</style>

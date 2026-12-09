@@ -4,29 +4,34 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import BlogPostPreview from '../../components/BlogPostPreview.astro';
 
 const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const categories = ['全部', ...Array.from(new Set(posts.map((post) => post.data.category)))];
 ---
 
-<SiteLayout title="文章｜AI William" description="AI William 的 AI 工具、應用及網站建立文章。">
-  <main class="page-shell">
-    <section class="page-hero"><div class="eyebrow">AI WILLIAM / ARTICLES</div><h1>把 AI 知識，整理成可以跟著做的內容。</h1><p>我們不追逐所有新工具，只分享值得理解、值得嘗試及能夠帶來實際幫助的內容。</p></section>
+<SiteLayout title="AI 技術教學｜AI William" description="AI William 的實用 AI 技術教學、AI 工具及應用文章。">
+  <main class="page-shell article-index">
+    <section class="page-hero"><div class="eyebrow">AI WILLIAM / ARTICLES</div><h1>AI 技術教學</h1><p>由實際使用開始，整理 AI 工具、網站建立及自動化應用，讓你找到可以跟著做的方法。</p></section>
     <section class="post-list" aria-label="文章列表">
-      <div class="list-heading"><h2>最新文章</h2><span>{posts.length} 篇文章</span></div>
-      {posts.length ? posts.map((post) => <BlogPostPreview post={post} />) : <p>文章即將推出。</p>}
+      <nav class="category-pills" aria-label="文章分類">
+        {categories.map((category, index) => <a class:list={{ active: index === 0 }} href={index === 0 ? '/blog/' : `/blog/?category=${encodeURIComponent(category)}`}>{index === 0 ? '▦  全部' : `▤  ${category}`}</a>)}
+      </nav>
+      <div class="list-heading"><h2>實用文章</h2><span>{posts.length} 篇文章</span></div>
+      {posts.length ? <div class="post-grid">{posts.map((post) => <BlogPostPreview post={post} />)}</div> : <p>文章即將推出。</p>}
     </section>
   </main>
 </SiteLayout>
 
 <style>
-  .post-list { padding: 50px 0 30px; }
-  .list-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding-bottom: 17px; border-bottom: 2px solid var(--ink); }
-  .list-heading h2 { margin: 0; color: var(--ink); font-size: 1.65rem; letter-spacing: -.05em; }
+  .article-index .page-hero { border-bottom: 0; padding-bottom: 45px; }
+  .article-index .page-hero h1 { font-size: clamp(3.6rem, 8vw, 7rem); }
+  .post-list { padding: 0 0 40px; }
+  .category-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 54px; }
+  .category-pills a { padding: 10px 16px; border-radius: 999px; color: #5c6562; background: #f3f5f4; font-size: .9rem; font-weight: 850; text-decoration: none; }
+  .category-pills a:hover { color: #07372b; background: var(--mint); }
+  .category-pills a.active { color: #fff; background: #102d25; }
+  .list-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding-bottom: 16px; border-bottom: 2px solid var(--ink); }
+  .list-heading h2 { margin: 0; color: var(--ink); font-size: 1.55rem; letter-spacing: -.05em; }
   .list-heading span { color: var(--muted); font-size: .9rem; }
-  .post-preview { padding: 32px 0 38px; border-bottom: 1px solid var(--line); }
-  .post-meta { display: flex; gap: 14px; color: var(--muted); font-size: .82rem; font-weight: 800; }
-  .post-meta span { color: var(--green-dark); }
-  .post-preview h2 { max-width: 850px; margin: 13px 0 10px; font-size: clamp(1.7rem, 3vw, 2.55rem); line-height: 1.15; letter-spacing: -.055em; }
-  .post-preview h2 a { color: var(--ink); text-decoration: none; }
-  .post-preview h2 a:hover { color: var(--green-dark); }
-  .post-preview p { max-width: 760px; margin: 0 0 16px; color: var(--muted); line-height: 1.8; }
-  @media (max-width: 600px) { .list-heading { align-items: flex-start; flex-direction: column; gap: 6px; } }
+  .post-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; padding: 24px 0 30px; }
+  @media (max-width: 900px) { .post-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .article-index .page-hero { padding-top: 62px; }.article-index .page-hero h1 { font-size: 4.15rem; }.category-pills { margin-bottom: 38px; }.list-heading { align-items: flex-start; flex-direction: column; gap: 6px; }.post-grid { grid-template-columns: 1fr; } }
 </style>
