@@ -8,17 +8,25 @@ const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueO
 
 <SiteLayout title="文章｜AI William" description="AI William 的 AI 工具、應用及網站建立文章。">
   <main class="page-shell">
-    <section class="page-hero"><div class="eyebrow">AI WILLIAM ARTICLES</div><h1>把 AI 知識，整理成可以跟著做的內容。</h1><p>分享實用 AI 工具、應用方法及網站建立經驗。</p></section>
-    <section class="post-list">{posts.length ? posts.map((post) => <BlogPostPreview post={post} />) : <p>文章即將推出。</p>}</section>
+    <section class="page-hero"><div class="eyebrow">AI WILLIAM / ARTICLES</div><h1>把 AI 知識，整理成可以跟著做的內容。</h1><p>我們不追逐所有新工具，只分享值得理解、值得嘗試及能夠帶來實際幫助的內容。</p></section>
+    <section class="post-list" aria-label="文章列表">
+      <div class="list-heading"><h2>最新文章</h2><span>{posts.length} 篇文章</span></div>
+      {posts.length ? posts.map((post) => <BlogPostPreview post={post} />) : <p>文章即將推出。</p>}
+    </section>
   </main>
 </SiteLayout>
 
 <style>
-  .post-list { padding: 25px 0 80px; }
-  .post-preview { padding: 38px 0; border-bottom: 1px solid #e6edf7; }
-  .post-meta { color: #2364aa; font-size: .82rem; font-weight: 800; letter-spacing: .04em; }
-  .post-preview h2 { margin: 13px 0 10px; font-size: 2rem; line-height: 1.2; }
-  .post-preview h2 a { color: #152a52; text-decoration: none; }
-  .post-preview h2 a:hover { color: #2364aa; }
-  .post-preview p { max-width: 700px; margin: 0 0 16px; color: #5a6a85; line-height: 1.8; }
+  .post-list { padding: 50px 0 30px; }
+  .list-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding-bottom: 17px; border-bottom: 2px solid var(--ink); }
+  .list-heading h2 { margin: 0; color: var(--ink); font-size: 1.65rem; letter-spacing: -.05em; }
+  .list-heading span { color: var(--muted); font-size: .9rem; }
+  .post-preview { padding: 32px 0 38px; border-bottom: 1px solid var(--line); }
+  .post-meta { display: flex; gap: 14px; color: var(--muted); font-size: .82rem; font-weight: 800; }
+  .post-meta span { color: var(--green-dark); }
+  .post-preview h2 { max-width: 850px; margin: 13px 0 10px; font-size: clamp(1.7rem, 3vw, 2.55rem); line-height: 1.15; letter-spacing: -.055em; }
+  .post-preview h2 a { color: var(--ink); text-decoration: none; }
+  .post-preview h2 a:hover { color: var(--green-dark); }
+  .post-preview p { max-width: 760px; margin: 0 0 16px; color: var(--muted); line-height: 1.8; }
+  @media (max-width: 600px) { .list-heading { align-items: flex-start; flex-direction: column; gap: 6px; } }
 </style>
