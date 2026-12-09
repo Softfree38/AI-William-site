@@ -8,17 +8,39 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
 ---
 
 <SiteLayout title={`${post.data.title}｜AI William`} description={post.data.description} type="article" publishedTime={post.data.pubDate.toISOString()}>
   <main class="page-shell article-page">
-    <section class="page-hero"><div class="eyebrow">{post.data.category} · {post.data.pubDate.toLocaleDateString('zh-HK')}</div><h1>{post.data.title}</h1><p>{post.data.description}</p></section>
-    <article class="article-content"><Content /></article>
+    <div class="article-layout">
+      <div class="article-main">
+        <section class="page-hero"><div class="eyebrow">{post.data.category} · {post.data.pubDate.toLocaleDateString('zh-HK')}</div><h1>{post.data.title}</h1><p>{post.data.description}</p></section>
+        <article class="article-content"><Content /></article>
+      </div>
+      {headings.length > 0 && <aside class="article-toc" aria-label="文章目錄">
+        <div class="toc-title"><span class="toc-icon">☷</span> 文章目錄</div>
+        <nav>
+          <ul>
+            {headings.filter((heading) => heading.depth <= 3).map((heading) => <li class:list={{ subheading: heading.depth === 3 }}><a href={`#${heading.slug}`}>{heading.text}</a></li>)}
+          </ul>
+        </nav>
+      </aside>}
+    </div>
   </main>
 </SiteLayout>
 
 <style>
+  .article-layout { display: grid; grid-template-columns: minmax(0, 1fr) 285px; gap: 58px; align-items: start; }
+  .article-main { min-width: 0; }
+  .article-toc { position: sticky; top: 96px; max-height: calc(100vh - 120px); overflow: auto; margin-top: 32px; padding: 21px 18px 23px; border-radius: 18px; background: #f3f5f4; scrollbar-color: var(--green) transparent; }
+  .toc-title { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; color: var(--ink); font-size: 1.05rem; font-weight: 900; }
+  .toc-icon { color: var(--green-dark); font-size: 1.35rem; line-height: 1; }
+  .article-toc ul { margin: 0; padding: 0; list-style: none; }
+  .article-toc li { border-top: 1px solid #e2e7e5; }
+  .article-toc li a { display: block; padding: 10px 2px; color: #68706d; font-size: .92rem; line-height: 1.45; text-decoration: none; }
+  .article-toc li a:hover { color: var(--green-dark); }
+  .article-toc li.subheading a { padding-left: 14px; color: #818885; font-size: .86rem; }
   .article-content { max-width: 760px; padding: 54px 0 80px; color: #53575b; font-size: 1.06rem; line-height: 1.95; }
   .article-content :global(h2) { margin: 2.3em 0 .7em; color: var(--ink); font-size: 1.8rem; line-height: 1.25; letter-spacing: -.04em; }
   .article-content :global(h3) { margin: 2em 0 .6em; color: var(--ink); font-size: 1.35rem; }
@@ -26,4 +48,5 @@ const { Content } = await render(post);
   .article-content :global(code) { padding: 2px 6px; border-radius: 4px; background: var(--mint); color: var(--green-dark); }
   .article-content :global(blockquote) { margin: 28px 0; padding: 4px 22px; border-left: 4px solid var(--green); color: var(--ink); font-weight: 700; }
   .article-content :global(li) { margin: 8px 0; }
+  @media (max-width: 900px) { .article-layout { grid-template-columns: minmax(0, 1fr); gap: 0; }.article-toc { position: static; grid-row: 1; max-height: none; margin: 28px 0 0; }.article-main { grid-row: 2; }.article-content { padding-top: 38px; } }
 </style>
