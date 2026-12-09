@@ -5,9 +5,37 @@ import SiteFooter from '../components/SiteFooter.astro';
 interface Props {
   title: string;
   description?: string;
+  type?: 'website' | 'article';
+  publishedTime?: string;
 }
 
-const { title, description = 'AI William 分享實用 AI 知識、工具及應用。' } = Astro.props;
+const { title, description = 'AI William 分享實用 AI 知識、工具及應用。', type = 'website', publishedTime } = Astro.props;
+const siteUrl = 'https://ai-william-site.softfree38.workers.dev';
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString();
+const socialImage = `${siteUrl}/images/ai-william-brand.png`;
+const keywords = 'AI 教學, AI 工具, AI 應用, AI Agent, 自動化, Astro 網站';
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      name: 'AI William',
+      url: siteUrl,
+      logo: socialImage,
+      description: '不斷學習最新 AI 知識，分享實用方法，讓大家一起在 AI 領域進步。'
+    },
+    {
+      '@type': type === 'article' ? 'Article' : 'WebSite',
+      name: title,
+      headline: title,
+      url: canonicalUrl,
+      description,
+      image: socialImage,
+      inLanguage: 'zh-Hant',
+      ...(type === 'article' && publishedTime ? { datePublished: publishedTime } : {})
+    }
+  ]
+};
 ---
 
 <!doctype html>
@@ -16,7 +44,26 @@ const { title, description = 'AI William 分享實用 AI 知識、工具及應�
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="theme-color" content="#11c995" />
+    <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.ico" />
+    <meta property="og:type" content={type} />
+    <meta property="og:locale" content="zh_HK" />
+    <meta property="og:site_name" content="AI William" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:alt" content="AI William 實用 AI 知識與應用" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+    <meta name="twitter:image:alt" content="AI William 實用 AI 知識與應用" />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
     <title>{title}</title>
     <style is:global>
       :root {

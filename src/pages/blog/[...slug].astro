@@ -11,7 +11,7 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 ---
 
-<SiteLayout title={`${post.data.title}｜AI William`} description={post.data.description}>
+<SiteLayout title={`${post.data.title}｜AI William`} description={post.data.description} type="article" publishedTime={post.data.pubDate.toISOString()}>
   <main class="page-shell article-page">
     <section class="page-hero"><div class="eyebrow">{post.data.category} · {post.data.pubDate.toLocaleDateString('zh-HK')}</div><h1>{post.data.title}</h1><p>{post.data.description}</p></section>
     <article class="article-content"><Content /></article>
